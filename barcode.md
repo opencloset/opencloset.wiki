@@ -3,11 +3,85 @@
 # last code
 
 ```
+[ last code ]
+A0UJ
+B0F9
+C022
+E0QD
+H00O
+J1MB
+K0B3
+O022
+P1ES
+S1N5
+T0ZE
+W01D
 ```
 
 # 생성코드
 
 ```perl
+#!/usr/bin/env perl
+
+use 5.010;
+use utf8;
+use strict;
+use warnings;
+
+use Math::Fleximal;
+use DDP;
+
+my %last = (
+    A => q{},
+    B => q{},
+    C => q{},
+    E => q{},
+    H => q{},
+    J => q{},
+    K => q{},
+    O => q{},
+    P => q{},
+    S => q{},
+    T => q{},
+    W => q{},
+);
+
+my %code = (
+    A => 0,
+    B => 0,
+    C => 0,
+    E => 0,
+    H => 0,
+    J => 0,
+    K => 0,
+    O => 0,
+    P => 0,
+    S => 0,
+    T => 0,
+    W => 0,
+);
+
+my %next;
+
+my @digits = ( 0 .. 9, 'A' .. 'Z' );
+
+for my $k ( sort keys %code ) {
+    my $n = $code{$k};
+
+    my $last = Math::Fleximal->new( $last{$k}, \@digits );
+    for ( 0 .. $n - 1 ) {
+        my $code = Math::Fleximal->new($_)->change_flex( \@digits )->add($last)
+            ->add( $last->one )->to_str;
+        printf( "%s%03s\n", $k, $code );
+        $next{$k} = $code;
+    }
+}
+%next = ( %last, %next );
+
+print STDERR "[ last code ]\n";
+foreach my $k ( sort keys %next ) {
+    print STDERR sprintf( "%s%03s\n", $k, $next{$k} );
+}
 ```
 
 # history
