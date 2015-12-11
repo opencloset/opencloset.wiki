@@ -9,10 +9,10 @@ B0F9
 C022
 E0QD
 H00O
-J1MB
+J1RV
 K0B3
 O022
-P1ES
+P1HK
 S1N5
 T0ZE
 W01D
@@ -32,33 +32,33 @@ use Math::Fleximal;
 use DDP;
 
 my %last = (
-    A => q{},
-    B => q{},
-    C => q{},
-    E => q{},
-    H => q{},
-    J => q{},
-    K => q{},
-    O => q{},
-    P => q{},
-    S => q{},
-    T => q{},
-    W => q{},
+    A => q{},              # 신발      / shoes
+    B => q{},              # 블라우스  / blouse
+    C => q{},              # 코드      / coat
+    E => q{},              # 벨트      / belt
+    H => q{},              # 모자      / hat
+    J => q{},              # 자켓      / jacket
+    K => q{},              # 스커트    / skirt
+    O => q{},              # 원피스    / onepiece
+    P => q{},              # 바지      / pants
+    S => q{},              # 셔츠      / shirt
+    T => q{},              # 타이      / tie
+    W => q{},              # 조끼      / waistcoat
 );
 
 my %code = (
-    A => 0,
-    B => 0,
-    C => 0,
-    E => 0,
-    H => 0,
-    J => 0,
-    K => 0,
-    O => 0,
-    P => 0,
-    S => 0,
-    T => 0,
-    W => 0,
+    A => 0,                 # 신발      / shoes
+    B => 0,                 # 블라우스  / blouse
+    C => 0,                 # 코드      / coat
+    E => 0,                 # 벨트      / belt
+    H => 0,                 # 모자      / hat
+    J => 0,                 # 자켓      / jacket
+    K => 0,                 # 스커트    / skirt
+    O => 0,                 # 원피스    / onepiece
+    P => 0,                 # 바지      / pants
+    S => 0,                 # 셔츠      / shirt
+    T => 0,                 # 타이      / tie
+    W => 0,                 # 조끼      / waistcoat
 );
 
 my %next;
@@ -96,3 +96,4 @@ foreach my $k ( sort keys %next ) {
  * [#589](https://github.com/opencloset/opencloset/issues/589) : 바지 바코드 129개 생성
  * [#590](https://github.com/opencloset/opencloset/issues/590) : 셔츠 바코드 100개 생성 
  * [#592](https://github.com/opencloset/opencloset/issues/592) : 자켓 바코드 100개 생성
+ * [#631](https://github.com/opencloset/opencloset/issues/631) : 자켓 200개, 바지 코드 100개 생성
